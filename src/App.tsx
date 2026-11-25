@@ -4,7 +4,6 @@ import { BrowserRouter, MemoryRouter, Route, Routes, useLocation } from 'react-r
 /** Opened as a saved .html file (file://) there is no server path, so keep routes in memory. */
 const Router = typeof window !== 'undefined' && window.location.protocol === 'file:' ? MemoryRouter : BrowserRouter
 import { AccessibilityWidget } from './components/layout/AccessibilityWidget'
-import { ConstructionNotice } from './components/layout/ConstructionNotice'
 import { CookieBanner } from './components/layout/CookieBanner'
 import { PageTransition } from './components/motion/PageTransition'
 import { BusinessPage } from './pages/BusinessPage'
@@ -34,7 +33,6 @@ export default function App() {
   return (
     <Router>
       <RouteWipe />
-      <ConstructionNotice />
       <CookieBanner />
       <AccessibilityWidget />
       <PageTransition>
