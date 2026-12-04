@@ -3,13 +3,17 @@
 export type LeadAttachment = { filename: string; type: string; content: string }
 
 export type LeadPayload = {
-  form: 'contact' | 'marathon'
+  form: 'contact' | 'marathon' | 'chumash'
   name: string
   phone: string
   email?: string
   message?: string
   business?: string
   plan?: string
+  /** Chumash-party page: the Talmud Torah and the visitor's role there. */
+  institution?: string
+  role?: string
+  intent?: 'trailer' | 'quote'
   /** Honeypot field; real visitors leave it empty. */
   company?: string
   attachment?: LeadAttachment
@@ -19,16 +23,21 @@ export type LeadPayload = {
 export const MAX_ATTACHMENT_BYTES = 3_000_000
 
 export async function sendLead(payload: LeadPayload): Promise<boolean> {
+  return (await sendLeadDetailed(payload)).ok
+}
+
+/** Like sendLead, plus whether the server also mailed the visitor (the chumash trailer link). */
+export async function sendLeadDetailed(payload: LeadPayload): Promise<{ ok: boolean; mailed: boolean }> {
   try {
     const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(payload),
     })
-    const json = (await res.json().catch(() => ({}))) as { ok?: boolean }
-    return res.ok && json.ok === true
+    const json = (await res.json().catch(() => ({}))) as { ok?: boolean; mailed?: boolean }
+    return { ok: res.ok && json.ok === true, mailed: json.mailed === true }
   } catch {
-    return false
+    return { ok: false, mailed: false }
   }
 }
 

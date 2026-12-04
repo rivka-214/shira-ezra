@@ -6,6 +6,7 @@ const Router = typeof window !== 'undefined' && window.location.protocol === 'fi
 import { AccessibilityWidget } from './components/layout/AccessibilityWidget'
 import { CookieBanner } from './components/layout/CookieBanner'
 import { PageTransition } from './components/motion/PageTransition'
+import { ChumashPage } from './pages/ChumashPage'
 import { BusinessPage } from './pages/BusinessPage'
 import { EventsPage } from './pages/EventsPage'
 import { HomePage } from './pages/HomePage'
@@ -29,7 +30,20 @@ function RouteWipe() {
   return <div key={tick} className="route-wipe" aria-hidden="true" />
 }
 
+/** Set when building the chumash page as its own site (its own link, not under the main site). */
+const STANDALONE_CHUMASH = import.meta.env.VITE_STANDALONE_CHUMASH === '1'
+
 export default function App() {
+  if (STANDALONE_CHUMASH) {
+    return (
+      <Router>
+        <AccessibilityWidget />
+        <Routes>
+          <Route path="*" element={<ChumashPage />} />
+        </Routes>
+      </Router>
+    )
+  }
   return (
     <Router>
       <RouteWipe />
@@ -42,6 +56,7 @@ export default function App() {
           <Route path="/business" element={<BusinessPage />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/marathon" element={<MarathonPage />} />
+          <Route path="/chumash" element={<ChumashPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
         </Routes>
       </PageTransition>

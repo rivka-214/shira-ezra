@@ -4,7 +4,7 @@ import { routes } from '../../data/site'
 import { useReducedMotion } from '../../motion/useReducedMotion'
 
 /** Pages that are finished and should not show the "under construction" sign. */
-const HIDDEN_ON: readonly string[] = [routes.marathon]
+const HIDDEN_ON: readonly string[] = [routes.marathon, routes.chumash]
 
 const PLAY_MS = 5600
 const STATIC_MS = 2200

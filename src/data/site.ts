@@ -18,6 +18,7 @@ export const routes = {
   business: '/business',
   events: '/events',
   marathon: '/marathon',
+  chumash: '/chumash',
   privacy: '/privacy',
 } as const
 

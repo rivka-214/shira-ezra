@@ -1,0 +1,1879 @@
+/* "חלקינו בתורתך" chumash-party landing page: candlelit navy and gold, parchment pages. */
+/* Headings: Typotext Black (one heavy weight; mapped to every weight so nothing is faux-bolded). */
+@font-face {
+  font-family: 'Typotext';
+  src: url('/chumash/fonts/typotext-black.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.ch {
+  --night: #12132a;
+  --night-deep: #0b0c1d;
+  --night-soft: #1b1d3b;
+  --gold: #e9b04a;
+  --gold-hi: #fbe39a;
+  --gold-deep: #c9871f;
+  --gold-grad: linear-gradient(115deg, #d98f22 0%, #f2c260 30%, #fde9a6 50%, #f0bd55 70%, #d58a1f 100%);
+  --parch: #f7efdc;
+  --parch-deep: #efe2c3;
+  /* Text on light sections: the navy of the night background, not black. */
+  --ink: #1b1e4b;
+  --ink-soft: #3f4270;
+  --serif: 'Typotext', 'Birzia', 'Segoe UI', Arial, sans-serif;
+  --sans: 'Birzia', 'Segoe UI', Arial, sans-serif;
+
+  position: relative;
+  overflow-x: clip;
+  background: var(--night);
+  color: var(--parch);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.7;
+  /* Everything on this page is centered. */
+  text-align: center;
+}
+
+.ch *,
+.ch *::before,
+.ch *::after {
+  box-sizing: border-box;
+}
+
+/* Beats the site-wide element margins, but ties with (and loses to) the later class rules. */
+.ch :where(h1, h2, h3, p, ul, ol, blockquote) {
+  margin: 0;
+}
+
+.ch img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ch-visually-hidden,
+.ch-hp {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ch-hp {
+  left: -9999px;
+}
+
+.ch-narrow {
+  width: min(760px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.ch-wide {
+  width: min(1120px, 100% - 40px);
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.ch-center {
+  text-align: center;
+}
+
+.ch-sec {
+  position: relative;
+  padding: clamp(72px, 10vw, 128px) 0;
+}
+
+.ch-kicker {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.ch-h2 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(30px, 4.6vw, 52px);
+  line-height: 1.18;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.ch-h2.is-light {
+  color: var(--parch);
+}
+
+.ch-h2-soft {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 0.62em;
+  color: var(--ink-soft);
+}
+
+.ch-gold-text {
+  background: var(--gold-grad);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ch-gold-flow 7s ease-in-out infinite alternate;
+}
+
+.ch-ink-gold {
+  color: var(--gold-deep);
+}
+
+@keyframes ch-gold-flow {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.ch-flourish {
+  display: block;
+  width: 220px;
+  height: 22px;
+  margin: 22px auto 0;
+  color: var(--gold);
+}
+
+/* ---------- Buttons ---------- */
+
+.ch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  font: 700 17px/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.ch-btn:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 3px;
+}
+
+.ch-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ch-btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  transform: none;
+}
+
+.ch-btn-lg {
+  min-height: 58px;
+  padding: 14px 34px;
+  font-size: 19px;
+}
+
+.ch-btn-block {
+  width: 100%;
+}
+
+.ch-btn-gold {
+  background: var(--gold-grad);
+  background-size: 160% 100%;
+  color: var(--night-deep);
+  box-shadow:
+    0 10px 30px -10px rgba(233, 176, 74, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.ch-btn-gold:hover {
+  background-position: 100% 0;
+  box-shadow:
+    0 14px 40px -10px rgba(233, 176, 74, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.ch-btn-glow {
+  animation: ch-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes ch-glow {
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(233, 176, 74, 0.12),
+      0 14px 46px -8px rgba(233, 176, 74, 0.95);
+  }
+}
+
+.ch-btn-ghost {
+  background: transparent;
+  color: var(--gold-hi);
+  box-shadow: inset 0 0 0 1.5px rgba(251, 227, 154, 0.55);
+}
+
+.ch-btn-ghost:hover {
+  background: rgba(251, 227, 154, 0.08);
+}
+
+.ch-btn-ink {
+  background: var(--night);
+  color: var(--gold-hi);
+  box-shadow: 0 12px 30px -12px rgba(18, 19, 42, 0.7);
+}
+
+/* ---------- Hero ---------- */
+
+.ch-hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 56px 0 72px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 38%, rgba(233, 176, 74, 0.2), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 110%, #24264f, transparent 70%),
+    linear-gradient(180deg, var(--night-deep), var(--night));
+  overflow: hidden;
+}
+
+.ch-hero-glow {
+  position: absolute;
+  inset: auto 50% 46% auto;
+  width: 640px;
+  height: 640px;
+  transform: translate(50%, 50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 227, 154, 0.22), transparent 62%);
+  filter: blur(10px);
+  animation: ch-flicker 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ch-flicker {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: translate(50%, 50%) scale(1);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(50%, 50%) scale(1.04);
+  }
+  55% {
+    opacity: 0.75;
+    transform: translate(50%, 50%) scale(0.98);
+  }
+}
+
+.ch-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(900px, 100% - 40px);
+  text-align: center;
+}
+
+.ch-season {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(233, 176, 74, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(233, 176, 74, 0.35);
+  color: var(--gold-hi);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ch-season.is-dark {
+  margin-top: 18px;
+  background: rgba(201, 135, 31, 0.1);
+  color: var(--gold-deep);
+}
+
+.ch-season-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7fe07a;
+  box-shadow: 0 0 0 0 rgba(127, 224, 122, 0.6);
+  animation: ch-ping 2s ease-out infinite;
+}
+
+@keyframes ch-ping {
+  to {
+    box-shadow: 0 0 0 10px rgba(127, 224, 122, 0);
+  }
+}
+
+.ch-logo {
+  position: relative;
+  width: min(560px, 92%, 58svh);
+  margin: 22px auto 6px;
+  filter: drop-shadow(0 0 38px rgba(233, 176, 74, 0.28));
+}
+
+.ch-logo-shine {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url('/chumash/logo.png') center / contain no-repeat;
+  mask: url('/chumash/logo.png') center / contain no-repeat;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.85) 48%, transparent 58%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  animation: ch-shine 6s ease-in-out 1.4s infinite;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes ch-shine {
+  0% {
+    background-position: 130% 0;
+  }
+  45%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+.ch-hero .ch-kicker {
+  margin: 8px 0 10px;
+}
+
+.ch-hero-title {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(30px, 4.8vw, 56px);
+  line-height: 1.15;
+  color: var(--parch);
+  text-wrap: balance;
+}
+
+.ch-hero-lead {
+  max-width: 660px;
+  margin: 18px auto 0;
+  color: rgba(247, 239, 220, 0.82);
+  font-size: clamp(17px, 1.8vw, 20px);
+}
+
+.ch-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.ch-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  max-width: 720px;
+  margin: 44px auto 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(233, 176, 74, 0.22);
+}
+
+.ch-facts li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px;
+  background: rgba(14, 15, 34, 0.86);
+}
+
+.ch-facts strong {
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--gold-hi);
+}
+
+.ch-facts span {
+  font-size: 14px;
+  color: rgba(247, 239, 220, 0.75);
+}
+
+/* Entrance */
+.ch-rise {
+  animation: ch-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ch-d1 {
+  animation-delay: 0.12s;
+}
+.ch-d2 {
+  animation-delay: 0.3s;
+}
+.ch-d3 {
+  animation-delay: 0.45s;
+}
+.ch-d4 {
+  animation-delay: 0.6s;
+}
+.ch-d5 {
+  animation-delay: 0.78s;
+}
+
+@keyframes ch-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+/* Gold dust */
+.ch-dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ch-dust span {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: var(--gold-hi);
+  box-shadow: 0 0 8px 2px rgba(251, 227, 154, 0.55);
+  opacity: 0;
+  animation: ch-rise-dust linear infinite;
+}
+
+@keyframes ch-rise-dust {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-30px, -105vh);
+    opacity: 0;
+  }
+}
+
+/* ---------- Parchment sections ---------- */
+
+.ch-parchment {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.7), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(201, 135, 31, 0.12), transparent 60%),
+    var(--parch);
+  color: var(--ink);
+}
+
+.ch-pains {
+  display: grid;
+  gap: 12px;
+  margin: 36px auto 0;
+  padding: 0;
+  list-style: none;
+  max-width: 600px;
+}
+
+.ch-pains li {
+  position: relative;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 1px 0 rgba(201, 135, 31, 0.18);
+  color: var(--ink-soft);
+}
+
+
+/* "מוכן לבמה." breathes bigger and smaller so it stands out. */
+.ch-punch {
+  animation: ch-beat 1.6s ease-in-out infinite;
+}
+
+@keyframes ch-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.ch-punch {
+  margin-top: 34px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(26px, 3.6vw, 40px);
+  color: var(--gold-deep);
+}
+
+/* ---------- Night sections ---------- */
+
+.ch-night {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(233, 176, 74, 0.12), transparent 70%),
+    var(--night);
+  overflow: hidden;
+}
+
+/* Trailer screen */
+.ch-screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 920px;
+  margin: 40px auto 0;
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--night-deep);
+  box-shadow:
+    0 0 0 1px rgba(233, 176, 74, 0.45),
+    0 0 0 10px rgba(233, 176, 74, 0.07),
+    0 40px 90px -30px rgba(0, 0, 0, 0.8),
+    0 0 120px -30px rgba(233, 176, 74, 0.45);
+}
+
+.ch-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.55;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ch-screen:hover img {
+  transform: scale(1.04);
+}
+
+.ch-screen:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 6px;
+}
+
+.ch-screen-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(11, 12, 29, 0.15), rgba(11, 12, 29, 0.6));
+}
+
+.ch-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  background: var(--gold-grad);
+  color: var(--night-deep);
+  box-shadow: 0 10px 40px rgba(233, 176, 74, 0.6);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ch-play svg {
+  width: 34px;
+  height: 34px;
+  transform: translateX(2px);
+}
+
+.ch-screen:hover .ch-play {
+  transform: scale(1.08);
+}
+
+.ch-play-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gold-hi);
+  animation: ch-ring 2.4s ease-out infinite;
+}
+
+.ch-play-ring.is-late {
+  animation-delay: 1.2s;
+}
+
+@keyframes ch-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.ch-screen-label {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(11, 12, 29, 0.75);
+  color: var(--gold-hi);
+  font: 700 15px/1.3 var(--sans);
+  white-space: nowrap;
+}
+
+/* ---------- Story timeline ---------- */
+
+.ch-story {
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 30%, rgba(233, 176, 74, 0.1), transparent 70%),
+    linear-gradient(180deg, var(--night), var(--night-deep));
+}
+
+.ch-acts {
+  position: relative;
+  max-width: 980px;
+  margin: 56px auto 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 28px;
+}
+
+.ch-acts-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 50%;
+  width: 2px;
+  transform: translateX(50%);
+  background: rgba(233, 176, 74, 0.16);
+}
+
+.ch-acts-line::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--p, 1) * 100%);
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+  box-shadow: 0 0 14px rgba(251, 227, 154, 0.7);
+}
+
+.ch-act {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ch-act-card {
+  grid-column: 1;
+  margin-left: 48px;
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(36, 38, 79, 0.85), rgba(22, 23, 48, 0.9));
+  box-shadow:
+    inset 0 0 0 1px rgba(233, 176, 74, 0.2),
+    0 24px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
+.ch-act.is-alt .ch-act-card {
+  grid-column: 2;
+  margin-left: 0;
+  margin-right: 48px;
+}
+
+.ch-act-dot {
+  position: absolute;
+  right: 50%;
+  top: 30px;
+  transform: translateX(50%);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--night-deep);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.ch-act-dot span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-hi);
+  box-shadow: 0 0 10px var(--gold-hi);
+}
+
+.ch-act-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(233, 176, 74, 0.14);
+  color: var(--gold-hi);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ch-act-title {
+  margin: 10px 0 6px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--parch);
+}
+
+.ch-act-card p {
+  color: rgba(247, 239, 220, 0.78);
+}
+
+/* ---------- Message ---------- */
+
+.ch-message {
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 50%, rgba(233, 176, 74, 0.22), transparent 70%),
+    var(--night-deep);
+  overflow: hidden;
+}
+
+.ch-message .ch-narrow {
+  position: relative;
+  z-index: 1;
+}
+
+.ch-quote {
+  margin: 18px 0 22px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(44px, 8vw, 96px);
+  line-height: 1.1;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 30px rgba(233, 176, 74, 0.3));
+}
+
+.ch-message-text {
+  font-size: clamp(18px, 2vw, 22px);
+  color: rgba(247, 239, 220, 0.85);
+}
+
+/* ---------- Kit ---------- */
+
+.ch-kit {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  margin-top: 44px;
+}
+
+.ch-kit-card {
+  grid-column: span 2;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: #fffaf0;
+  box-shadow:
+    0 1px 0 rgba(201, 135, 31, 0.25),
+    0 20px 40px -28px rgba(29, 26, 51, 0.45);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ch-kit-card {
+  position: relative;
+}
+
+/* The unique logo: the one dark, gold-framed card in the kit. */
+.ch-kit-card.is-featured {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(233, 176, 74, 0.28), transparent 60%),
+    var(--night);
+  box-shadow:
+    inset 0 0 0 1.5px var(--gold),
+    0 24px 50px -24px rgba(201, 135, 31, 0.6);
+}
+
+.ch-kit-card.is-featured h3 {
+  color: var(--gold-hi);
+}
+
+.ch-kit-card.is-featured p {
+  color: rgba(247, 239, 220, 0.82);
+}
+
+.ch-kit-card.is-featured .ch-kit-icon {
+  background: var(--gold-grad);
+  color: var(--night-deep);
+}
+
+.ch-kit-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  color: var(--night-deep);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ch-kit-card:hover {
+  transform: translateY(-4px);
+}
+
+.ch-kit-icon {
+  display: block;
+  margin-inline: auto;
+  width: 46px;
+  height: 46px;
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--night);
+  color: var(--gold-hi);
+}
+
+.ch-kit-card h3 {
+  margin: 16px 0 6px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.ch-kit-card p {
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+
+.ch-after {
+  margin-top: 40px;
+}
+
+/* ---------- Packages ---------- */
+
+.ch-packages {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 60%, rgba(233, 176, 74, 0.16), transparent 70%),
+    var(--night-deep);
+}
+
+.ch-packages-sub {
+  margin-top: 10px;
+  color: rgba(247, 239, 220, 0.78);
+  font-size: 19px;
+}
+
+.ch-plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  max-width: 900px;
+  margin: 46px auto 0;
+  align-items: center;
+}
+
+.ch-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 34px 28px 28px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(233, 176, 74, 0.25);
+}
+
+.ch-plan.is-best {
+  padding: 46px 30px 32px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(251, 227, 154, 0.22), transparent 65%),
+    linear-gradient(170deg, #262a5c, #161838);
+  box-shadow:
+    inset 0 0 0 2px var(--gold),
+    0 0 0 8px rgba(233, 176, 74, 0.08),
+    0 40px 80px -30px rgba(233, 176, 74, 0.55);
+}
+
+.ch-plan-badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  color: var(--night-deep);
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -6px rgba(233, 176, 74, 0.8);
+}
+
+.ch-plan-name {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.4vw, 36px);
+  line-height: 1.2;
+  color: var(--parch);
+}
+
+.ch-plan.is-best .ch-plan-name {
+  color: var(--gold-hi);
+}
+
+.ch-plan-tagline {
+  margin-top: 6px;
+  color: rgba(247, 239, 220, 0.72);
+  font-size: 16px;
+}
+
+.ch-plan-includes {
+  margin-top: 0;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: rgba(233, 176, 74, 0.12);
+  color: var(--gold-hi);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.ch-plan-list {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 20px 0 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.ch-plan-list li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--parch);
+}
+
+.ch-plan-includes + .ch-plan-extras {
+  margin-top: 14px;
+}
+
+.ch-plan-extras li {
+  flex-wrap: wrap;
+  font-size: 21px;
+  color: var(--gold-hi);
+}
+
+.ch-plan-note {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(233, 176, 74, 0.16);
+  color: var(--gold-hi);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ch-plan-check {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.ch-plan .ch-btn {
+  margin-top: auto;
+}
+
+.ch-night-soft {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(233, 176, 74, 0.1), transparent 70%),
+    var(--night-soft);
+}
+
+select.ch-input.is-chosen {
+  border-color: var(--gold-deep);
+  background: #fff8e6;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .ch-plans {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}
+
+/* Tighter spacing inside the package cards. */
+.ch-plan {
+  padding: 26px 24px 22px;
+  line-height: 1.4;
+}
+
+.ch-plan.is-best {
+  padding: 34px 26px 24px;
+}
+
+.ch-plan-name {
+  line-height: 1.1;
+}
+
+.ch-plan-tagline {
+  margin-top: 4px;
+}
+
+.ch-plan-list {
+  gap: 4px;
+  margin: 14px 0 16px;
+}
+
+.ch-plan-includes {
+  padding: 4px 14px;
+}
+
+.ch-plan-includes + .ch-plan-extras {
+  margin-top: 8px;
+  gap: 6px;
+}
+
+.ch-plan-note {
+  padding: 1px 9px;
+}
+
+/* ---------- Steps ---------- */
+
+.ch-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.ch-step {
+  position: relative;
+  padding: 26px 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(233, 176, 74, 0.2);
+  text-align: center;
+}
+
+.ch-step-num {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--gold-grad);
+  color: var(--night-deep);
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.ch-step h3 {
+  font-family: var(--serif);
+  font-size: 23px;
+  color: var(--parch);
+}
+
+.ch-step p {
+  margin-top: 6px;
+  color: rgba(247, 239, 220, 0.72);
+  font-size: 16px;
+}
+
+/* ---------- Forms ---------- */
+
+.ch-form-logo {
+  width: 210px;
+  margin: 0 auto 10px;
+}
+
+.ch-form-lead {
+  margin-top: 2px;
+  color: var(--ink-soft);
+}
+
+.ch-form-card {
+  margin-top: 32px;
+  padding: clamp(22px, 4vw, 38px);
+  border-radius: 24px;
+  background: #fffaf0;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 135, 31, 0.25),
+    0 30px 60px -36px rgba(29, 26, 51, 0.55);
+}
+
+.ch-form-done {
+  text-align: center;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.ch-done-star {
+  font-size: 42px;
+  color: var(--gold-deep);
+  animation: ch-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ch-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ch-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.ch-field label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ch-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 1.5px solid #e3d5b4;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 17px/1.4 var(--sans);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ch-input,
+.ch-input.is-ltr {
+  text-align: center;
+  /* Birzia's Latin letters are capitals; addresses read better in a plain font. */
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.ch-input:focus {
+  outline: none;
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 4px rgba(233, 176, 74, 0.22);
+}
+
+textarea.ch-input {
+  resize: vertical;
+}
+
+.ch-msg {
+  margin-top: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ch-msg.is-err {
+  color: #b3261e;
+}
+
+.ch-consent {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.ch-direct {
+  margin-top: 22px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.ch-direct a {
+  color: var(--gold-deep);
+  font-weight: 700;
+}
+
+/* ---------- Golden sparkle trail behind the mouse ---------- */
+
+.ch-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ch-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8dc 0%, var(--gold-hi) 35%, var(--gold) 70%, transparent 72%);
+  box-shadow: 0 0 10px 2px rgba(251, 227, 154, 0.75);
+  animation: ch-spark 0.9s ease-out forwards;
+}
+
+.ch-spark.is-star {
+  border-radius: 0;
+  background: var(--gold-hi);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  box-shadow: none;
+  filter: drop-shadow(0 0 4px rgba(251, 227, 154, 0.9));
+}
+
+@keyframes ch-spark {
+  from {
+    opacity: 1;
+    transform: translate(var(--x), var(--y)) scale(1) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(0.2) rotate(120deg);
+  }
+}
+
+/* ---------- The site's accessibility button, in this page's navy and gold ---------- */
+
+html.route-chumash .a11y-dock {
+  --lime: #f2c260;
+  --ink: #12132a;
+  --blue: #1b1e4b;
+  --soft: #f7efdc;
+  --grad: linear-gradient(115deg, #d98f22 0%, #f2c260 30%, #fde9a6 50%, #f0bd55 70%, #d58a1f 100%);
+}
+
+/* ---------- Footer & mobile bar ---------- */
+
+.ch-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  padding: 28px 20px 96px;
+  background: var(--night-deep);
+  color: rgba(247, 239, 220, 0.6);
+  font-size: 15px;
+}
+
+.ch-footer a {
+  color: var(--gold-hi);
+  text-decoration: none;
+}
+
+.ch-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 60;
+  /* Right side clears the site's accessibility button. */
+  padding: 12px 84px calc(12px + env(safe-area-inset-bottom)) 16px;
+  background: linear-gradient(180deg, transparent, rgba(11, 12, 29, 0.92) 35%);
+  transform: translateY(110%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ch-bar.is-shown {
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (min-width: 900px) {
+  .ch-bar {
+    inset: auto auto 24px 24px;
+    padding: 0;
+    background: none;
+  }
+  .ch-bar .ch-btn {
+    width: auto;
+    padding-inline: 26px;
+  }
+  .ch-footer {
+    padding-bottom: 28px;
+  }
+}
+
+/* ---------- Trailer modal ---------- */
+
+.ch-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  direction: rtl;
+  font-family: var(--sans);
+}
+
+.ch-modal-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(7, 8, 20, 0.82);
+  backdrop-filter: blur(6px);
+  animation: ch-fade 0.3s ease both;
+  cursor: pointer;
+}
+
+@keyframes ch-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.ch-modal-card {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100svh - 40px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 26px;
+  animation: ch-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ch-modal-card.is-video {
+  width: min(1000px, 100%);
+  overflow: visible;
+}
+
+@keyframes ch-pop {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+
+.ch-modal-x {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(29, 26, 51, 0.08);
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.is-video .ch-modal-x {
+  top: -50px;
+  left: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.ch-letter {
+  position: relative;
+  padding: 100px clamp(22px, 5vw, 40px) 28px;
+  background:
+    radial-gradient(ellipse at 30% 0%, #fff, transparent 60%),
+    linear-gradient(180deg, #fbf4e3, var(--parch-deep));
+  color: var(--ink);
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgba(201, 135, 31, 0.35);
+  border-radius: 26px;
+}
+
+.ch-letter .ch-field {
+  text-align: center;
+}
+
+.ch-letter-title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.ch-letter-lead {
+  margin: 6px 0 22px;
+  color: var(--ink-soft);
+}
+
+/* Wax seal that cracks open when the trailer is unlocked */
+.ch-seal {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  color: var(--gold-hi);
+}
+
+.ch-seal-half {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: radial-gradient(circle at 70% 30%, #a8322e, #6f1517 70%);
+  box-shadow: 0 6px 16px rgba(80, 10, 10, 0.4);
+  transition:
+    transform 0.8s cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 0.8s ease;
+}
+
+.ch-seal-half.is-right {
+  right: 0;
+  border-radius: 0 32px 32px 0;
+  background: radial-gradient(circle at 30% 30%, #a8322e, #6f1517 70%);
+}
+
+.ch-seal-half.is-left {
+  left: 0;
+  border-radius: 32px 0 0 32px;
+}
+
+.ch-seal-mark {
+  position: absolute;
+  inset: 16px;
+  transition: opacity 0.3s ease;
+}
+
+.ch-seal.is-broken .ch-seal-half.is-right {
+  transform: translate(26px, 40px) rotate(32deg);
+  opacity: 0;
+}
+
+.ch-seal.is-broken .ch-seal-half.is-left {
+  transform: translate(-26px, 40px) rotate(-32deg);
+  opacity: 0;
+}
+
+.ch-seal.is-broken .ch-seal-mark {
+  opacity: 0;
+}
+
+.ch-modal-video {
+  animation: ch-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ch-player-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 0 0 1px rgba(233, 176, 74, 0.5),
+    0 0 120px -20px rgba(233, 176, 74, 0.5);
+}
+
+.ch-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ch-player-soon {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  padding: 24px;
+  background: var(--night);
+  color: var(--parch);
+  text-align: center;
+}
+
+.ch-player-soon img {
+  width: min(360px, 70%);
+}
+
+.ch-player-soon p {
+  max-width: 420px;
+  font-size: 17px;
+}
+
+.ch-modal-after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  margin-top: 18px;
+}
+
+.ch-modal-note {
+  color: var(--gold-hi);
+  font-size: 16px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .ch-kit {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ch-kit-card {
+    grid-column: auto;
+  }
+  .ch-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ch-acts-line,
+  .ch-act-dot {
+    right: 11px;
+    transform: none;
+  }
+  .ch-act {
+    grid-template-columns: 1fr;
+  }
+  .ch-act-card,
+  .ch-act.is-alt .ch-act-card {
+    grid-column: 1;
+    margin: 0 40px 0 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .ch {
+    font-size: 17px;
+  }
+  .ch-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ch-kit,
+  .ch-steps,
+  .ch-row {
+    grid-template-columns: 1fr;
+  }
+  .ch-row {
+    gap: 0;
+  }
+  .ch-hero-ctas .ch-btn {
+    width: 100%;
+  }
+  .ch-play {
+    width: 74px;
+    height: 74px;
+    margin: -37px 0 0 -37px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch *,
+  .ch *::before,
+  .ch *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ch-dust {
+    display: none;
+  }
+}
+
+select.ch-input {
+  text-align-last: center;
+}
+
+/* The added songs in the full kit: a plus instead of a star, and a small plain note. */
+.ch-plan-extras .ch-plan-plus {
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ch-plan-extras .ch-plan-note {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--parch);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* "I want to hear details" buttons: under the hero facts, and stacked under the trailer button. */
+.ch-hero-more {
+  margin-top: 28px;
+}
+
+.ch-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ch-optional {
+  font-size: 0.85em;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+/* Hero: the promise line above the two buttons, sized like a second headline. */
+.ch-hero-promise {
+  margin-top: 30px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(24px, 3.4vw, 38px);
+  line-height: 1.2;
+  color: var(--parch);
+  text-wrap: balance;
+}
+
+.ch-hero-promise + .ch-hero-ctas {
+  margin-top: 22px;
+}
+
+/* "So that you come calm and every parent leaves moved." under the punch line. */
+.ch-punch-more {
+  max-width: 560px;
+  margin: 14px auto 0;
+  font-weight: 700;
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* ---------- Packages, more marketing ---------- */
+
+.ch-plan {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Basic kit: warm parchment edge with small gold corners. */
+.ch-plan:not(.is-best) {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(247, 239, 220, 0.08), transparent 60%),
+    linear-gradient(170deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow:
+    inset 0 0 0 1px rgba(233, 176, 74, 0.3),
+    0 30px 60px -36px rgba(0, 0, 0, 0.8);
+}
+
+.ch-plan:not(.is-best)::before,
+.ch-plan:not(.is-best)::after {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--gold);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ch-plan:not(.is-best)::before {
+  top: 12px;
+  right: 12px;
+  border-left: 0;
+  border-bottom: 0;
+  border-top-right-radius: 14px;
+}
+
+.ch-plan:not(.is-best)::after {
+  bottom: 12px;
+  left: 12px;
+  border-right: 0;
+  border-top: 0;
+  border-bottom-left-radius: 14px;
+}
+
+/* Full kit: a slow gold shine passing over the card. */
+.ch-plan.is-best {
+  overflow: visible;
+}
+
+.ch-plan.is-best::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 35%, rgba(251, 227, 154, 0.14) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: ch-plan-shine 5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes ch-plan-shine {
+  0% {
+    background-position: 120% 0;
+  }
+  60%,
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.ch-plan-tagline {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--parch);
+}
+
+.ch-plan.is-best .ch-plan-tagline {
+  color: var(--gold-hi);
+}
+
+/* The sales line before what's included. */
+.ch-plan-intro {
+  margin: 14px 0 4px;
+  padding: 12px 16px;
+  border-right: 3px solid var(--gold);
+  border-radius: 12px 4px 4px 12px;
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(247, 239, 220, 0.92);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.ch-plan.is-best .ch-plan-intro {
+  background: rgba(233, 176, 74, 0.1);
+}
+
+/* "What's included" label between two thin gold lines. */
+.ch-plan-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  color: var(--gold-hi);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.ch-plan-label::before,
+.ch-plan-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(233, 176, 74, 0.6), transparent);
+}
+
+/* Included items as two columns of chips. */
+.ch-plan-label + .ch-plan-list {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.ch-plan-label + .ch-plan-list li {
+  justify-content: flex-start;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: right;
+}
+
+/* The extra songs: each in its own glowing row. */
+.ch-plan-includes + .ch-plan-extras {
+  gap: 8px;
+  margin: 10px 0 20px;
+}
+
+.ch-plan-extras li {
+  justify-content: flex-start;
+  gap: 4px 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(233, 176, 74, 0.16), rgba(233, 176, 74, 0.04));
+  box-shadow: inset 0 0 0 1px rgba(233, 176, 74, 0.28);
+  font-size: 19px;
+}
+
+.ch-plan-extras .ch-plan-note {
+  margin-right: auto;
+}
+
+.ch-plan-sub {
+  flex-basis: 100%;
+  padding-right: 30px;
+  color: rgba(247, 239, 220, 0.85);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+@media (max-width: 760px) {
+  .ch-plan-label + .ch-plan-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-plan.is-best::after {
+    animation: none;
+  }
+}
+
+/* "So that you come calm…" on one big line on wide screens. */
+.ch-punch-more {
+  max-width: none;
+  margin-top: 16px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(20px, 2.9vw, 32px);
+  line-height: 1.3;
+}
+
+@media (min-width: 900px) {
+  .ch-punch-more {
+    white-space: nowrap;
+  }
+}
+
+/* Hero promise: smaller than the headline, still bold. */
+.ch-hero-promise {
+  font-size: clamp(19px, 2.4vw, 27px);
+  font-weight: 900;
+}
+
+/* Basic kit name in gold too. */
+.ch-plan-name {
+  color: var(--gold-hi);
+}
+
+/* The closing sentence of each kit's explanation: own line, gold. */
+.ch-plan-intro-gold {
+  display: block;
+  margin-top: 6px;
+  color: var(--gold-hi);
+  font-weight: 700;
+}
+
+/* The logo's bottom ornament, used as the section divider. */
+.ch-flourish.ch-ornament {
+  display: block;
+  width: min(300px, 70%);
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Hero promise: bigger and bold. */
+.ch-hero-promise {
+  font-size: clamp(26px, 3.8vw, 42px);
+  font-weight: 900;
+}
